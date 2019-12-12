@@ -1,3 +1,5 @@
+### Previous: [[Data Sources]]
+***
 # Overview
 The team decided that machine learning would be used for the classification of point clusters from Lidar data. In order to perform this classification, the waymo-od dataset needed to be segmented into clusters to make the training data useful. The project required two segmentation algorithms, for two purposes:  
 
@@ -40,4 +42,5 @@ This image shows the downsampling done with the bounding boxes. As these boundin
 
 Another interesting feature of this method of clustering is that points that are directly below a bounding box are counted as part of the cluster. In the image above, the blue sign bounding box also captures several of the points in the signpost, as when the data is transposed into the xy-plane, these points lie within the bounding box.
 
-# Next Step: [[PCL Feature Representation]]
+***
+### Next: [[PCL Feature Representation]]
