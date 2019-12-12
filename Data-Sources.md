@@ -10,6 +10,10 @@ In addition to the raw data, Waymo-od also provides hand-labeled bounding boxes 
 [[191212_ml_waymo-ex.png]]
 
 # Test Data: Panasonic Lidar
-The next steps for this project are to apply the classification algorithms developed on Waymo-od to real data gathered from the Olin Robotics Lab's autonomous tractor. The platform has been entered into the Panasonic 3D-Lidar Challenge, and is equipped with a 3D lidar positioned to detect obstacles in front of the vehicle while simultaneously mapping the driving surface in front of the vehicle. Some example data from the system is shown below. *Note that this example is not reflective of the full capabilities of the sensor system provided by Panasonic.*
+The next steps for this project are to apply the classification algorithms developed on Waymo-od to real data gathered from the Olin Robotics Lab's autonomous tractor. The platform has been entered into the Panasonic 3D-Lidar Challenge, and is equipped with a 3D lidar positioned to detect obstacles in front of the vehicle while simultaneously mapping the driving surface in front of the vehicle. Some example data from the system is shown below.  
 
-### TODO IMAGE
+*Note that this example is not reflective of the full capabilities of the sensor system provided by Panasonic.*
+
+[[191212_ml_panasonic-ex.png]]
+
+# Next Page: [[PCL Segmentation]]
