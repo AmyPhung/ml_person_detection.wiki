@@ -1,3 +1,5 @@
+### Previous: [[Home]]
+
 # Training Data: Waymo
 This project uses extensive training data derived from the Waymo Open Dataset (waymo-od). To quote the dataset's ["About" Page](https://waymo.com/open/about/):
 
@@ -16,4 +18,4 @@ The next steps for this project are to apply the classification algorithms devel
 
 [[191212_ml_panasonic-ex.png]]
 
-# < [[Home]] | [[PCL Segmentation]] >
+### Next: [[PCL Segmentation]]
