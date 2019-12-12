@@ -16,4 +16,4 @@ The next steps for this project are to apply the classification algorithms devel
 
 [[191212_ml_panasonic-ex.png]]
 
-# Next Page: [[PCL Segmentation]]
+# < [[Home]] | [[PCL Segmentation]] >
