@@ -7,7 +7,7 @@ Waymo-od contains massive numbers of 20 second data collection runs containing b
 
 In addition to the raw data, Waymo-od also provides hand-labeled bounding boxes identifying four classes of objects in each scene: Vehicles, Pedestrians, Cyclists, and Signs. These bounding boxes fully define the boundary of clusters of points making up each object, and are generated for over 1000 data segments. An example of a pointcloud and bounding boxes is shown below.
 
-
+[[191212_ml_waymo-ex.png]]
 
 # Test Data: Panasonic Lidar
 The next steps for this project are to apply the classification algorithms developed on Waymo-od to real data gathered from the Olin Robotics Lab's autonomous tractor. The platform has been entered into the Panasonic 3D-Lidar Challenge, and is equipped with a 3D lidar positioned to detect obstacles in front of the vehicle while simultaneously mapping the driving surface in front of the vehicle. Some example data from the system is shown below. *Note that this example is not reflective of the full capabilities of the sensor system provided by Panasonic.*
