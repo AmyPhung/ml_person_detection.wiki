@@ -9,8 +9,19 @@ In order to account for the non-linearity, the team applied a SVM with a radial-
 In order to better understand the relationship between features, the team did some explorations of subsets of the data, sub-selecting features and classes to compare.
 
 # Experiment 1
-The first experiment created was a basic linear regression model trained on density and volume, with a subselected dataset of cars and pedestrians. The resulting model and confusion matrix is shown in Figure 1. This experiment was run to show that cars and people are very different in terms of density and volume - cars are big and sparse, while people are small and dense.
+The first experiment created was a basic linear regression model trained on density and volume, with a subselected dataset of cars and pedestrians. The resulting model and confusion matrix is shown in Figure 1. This experiment was run to show that cars and people are very different in terms of density and volume - cars are big and sparse, while people are small and dense.  
+__Classes:__ Cars, Pedestrians  
+__Features:__ Density, Volume  
+__Accuracy:__ 96.5%
 
  [[191212_ml_linear-density-vol_1-2_graph.png]] | [[191212_ml_linear-density-vol_1-2_confusion.png]]
 :-------------------------------:|:--------------------------------:
 Figure 1a: Linear SVM predicting car vs person | Figure 1b: Covariance matrix of Fig. 1a SVM
+
+As shown by the figure above, the proposed relationship across density and volume between cars and pedestrians holds out for the most part, although there are some pedestrians with surprisingly high volume. This may be due to the pedestrians walking on the sidewalk, which in some frames was tall enough not to get selected by the ground plane cutoff. As such, the sidewalk beneath the pedestrian would also be selected, increasing the overall volume.
+
+# Experiment 2
+The second experiment 
+ [[191212_ml_linear-density-vol_1-3_graph.png]] | [[191212_ml_linear-density-vol_1-3_confusion.png]]
+:-------------------------------:|:--------------------------------:
+Figure 1a: Linear SVM predicting car vs sign | Figure 1b: Covariance matrix of Fig. 1a SVM
