@@ -48,4 +48,4 @@ __Intensity__ is the actual return intensity of the laser light to the sensor as
 __Point-level Features__ have not yet been implemented by this team on this dataset. The theory behind the specific features mentioned (pulled from prior art and named after the papers that defined them) is to capture a histogram representation of a specific metric as calculated at all points in a pointcloud. Colloquially speaking, this operation serves to capture "scatter-ness, flatt-ness, and linear-ness", as well as create a more specifically defined measurement of distribution in various locations throughout the pointcloud. This analysis certainly warrants more consideration, as comparing point density at points along the z-axis should easily distinguish street signs from people. However, this analysis is currently relegated to future art discussions.
 
 ***
-# Next: [[Data Visualization]]
+### Next: [[Data Visualization]]
