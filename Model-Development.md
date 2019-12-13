@@ -39,4 +39,14 @@ __Accuracy:__ 64%
 :----------------------------------------------:|:--------------------------------------------------:
 Figure 3a: Linear SVM predicting pedestrian vs sign    | Figure 3b: Covariance matrix of Fig. 1a SVM
 
+To wrap up the experiment, the team looked at using the basic SVM with all four classes, to determine an overall accuracy. As expected, the model performed poorly. Classes 1 and 4 are more clustered together, so they are classified correctly. Since classes 2 and 3 are more spread out and overlap with points from 1 and 4, they are more ambiguous and their accuracy is lower.
+__Classes:__ Pedestrians, Signs, Cars, Bicyclists   
+__Features:__ Density, Volume   
+__Accuracy:__ 59%
+
+ [[191212_ml_linear-density-vol_1-2-3-4_graph.png]] | [[191212_ml_linear-density-vol_1-2-3-4_confusion.png]]
+:----------------------------------------------:|:--------------------------------------------------:
+Figure 4a: Linear SVM predicting all classes    | Figure 4b: Covariance matrix of Fig. 1a SVM
+
+
 ***
