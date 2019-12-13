@@ -27,7 +27,7 @@ __Accuracy:__ 84.5%
 
  [[191212_ml_linear-density-vol_1-3_graph.png]] | [[191212_ml_linear-density-vol_1-3_confusion.png]]
 :----------------------------------------------:|:--------------------------------------------------:
-Figure 2a: Linear SVM predicting car vs sign    | Figure 2b: Covariance matrix of Fig. 1a SVM
+Figure 2a: Linear SVM predicting car vs sign    | Figure 2b: Covariance matrix of Fig. 2a SVM
 
 The team also compared signs to pedestrians with the same features. As might be expected from the above two figures, these two classes do not differ along these features by much at all, and the model performed exceedingly poorly in classifying this distinction. In terms of volume and density, people and signs look fairly similar, as the volume is calculated as ground area multiplied by height. This metric is ambiguous, so the model mostly guesses pedestrian.
 
@@ -37,7 +37,7 @@ __Accuracy:__ 64%
 
  [[191212_ml_linear-density-vol_2-3_graph.png]] | [[191212_ml_linear-density-vol_2-3_confusion.png]]
 :----------------------------------------------:|:--------------------------------------------------:
-Figure 3a: Linear SVM predicting pedestrian vs sign    | Figure 3b: Covariance matrix of Fig. 1a SVM
+Figure 3a: Linear SVM predicting pedestrian vs sign    | Figure 3b: Covariance matrix of Fig. 3a SVM
 
 To wrap up the experiment, the team looked at using the basic SVM with all four classes, to determine an overall accuracy. As expected, the model performed poorly. Classes 1 and 4 are more clustered together, so they are classified correctly. Since classes 2 and 3 are more spread out and overlap with points from 1 and 4, they are more ambiguous and their accuracy is lower.
 __Classes:__ Pedestrians, Signs, Cars, Bicyclists   
@@ -46,7 +46,7 @@ __Accuracy:__ 59%
 
  [[191212_ml_linear-density-vol_1-2-3-4_graph.png]] | [[191212_ml_linear-density-vol_1-2-3-4_confusion.png]]
 :----------------------------------------------:|:--------------------------------------------------:
-Figure 4a: Linear SVM predicting all classes    | Figure 4b: Covariance matrix of Fig. 1a SVM
+Figure 4a: Linear SVM predicting all classes    | Figure 4b: Covariance matrix of Fig. 4a SVM
 
 
 ***
