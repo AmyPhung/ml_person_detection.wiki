@@ -49,7 +49,7 @@ __Volume__, as defined by the Velodyne team, is identical to the volume used in 
 
 __Intensity__ is the actual return intensity of the laser light to the sensor as it reflects off of an object. This information is highly useful because it tells you something about the material of the object. The waymo dataset stands to gain significantly from this feature - signs should be very intense due to their purpose of being highly visible and reflective. Cars should be relatively intense, much more than people, who should have minimal intensity of reflection. The graphs in Figure 5 reflect this hypothesis to a certain extent - signs have a much wider variance in mean intensity than vehicles, which have a much wider variance than people. However, there is still a large concentration of mean variances that could be any of the three classes, meaning that this metric needs other supporting metrics to be meaningful.
 
-[[191212_ml_mean-intensity-car-sign.png]]      | [[191212_ml_mean-intensity-people-car.png]]
+[[191212_ml_mean-intensity-car-sign.png]]      | [[191212_ml_mean-intensity-person-car.png]]
 :------------------------------------:|:--------------------------------:
 Figure 5a: Compare car and sign mean intensity distributions | Figure 5b: Compare people and car mean intensity distributions
 
