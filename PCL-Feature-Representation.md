@@ -22,13 +22,17 @@ __Density__ is helpful in solving the first problem with volume, namely distingu
 :---------------------------------:|:--------------------------------:
 Figure 2a: Sparse car at distance  | Figure 2b: Dense car up close
 
-Thresholding valid objects by density could run into issues with large objects, however. Signs and pedestrians may have a high density due to their size, while cars may have a low density overall despite a high density on their surface.
+Thresholding valid objects by density could run into issues with large objects, however. Figure 3 shows density-distance curves plotted for each of the three major classes. Signs have a very high density that drops off exponentially with distance, and pedestrians have a reasonable density drop-off. However, cars have relatively low densities across the board (with several outliers). This is likely due to having large 3-d volumes that, depending on how they are scanned, may be minimally covered, as can be seen in Figure 1b.
 
-__Eigenvalues__ are another feature that shows promise at categorizing objects with different aspect ratios. The previously cited paper uses the magnitudes of the eigenvectors obtained by decomposing the covariance matrix of a cluster to capture the directions and ratios of spatial variance. This approach shows promise with the waymo dataset, as the classes being differentiated have significantly different overall shapes. Car scans have different aspect ratios than pedestrian scans (Fig 3).  
+[[191212_ml_density-xydist-car.png]]  | [[191212_ml_density-xydist-person.png]] | [[191212_ml_density-xydist-sign.png]]
+:---------------------------------:|:--------------------------------:|:--------------------
+Figure 3a: Density vs. distance - car | Figure 3b: Density vs. distance - person  | Figure 3c: Density vs distance - signs
+
+__Eigenvalues__ are another feature that shows promise at categorizing objects with different aspect ratios. The previously cited paper uses the magnitudes of the eigenvectors obtained by decomposing the covariance matrix of a cluster to capture the directions and ratios of spatial variance. This approach shows promise with the waymo dataset, as the classes being differentiated have significantly different overall shapes. Car scans have different aspect ratios than pedestrian scans (Fig 4).  
 
 [[191212_ml_car-scan-eigen.png]]      | [[191212_ml_person-scan-eigen.png]]
 :------------------------------------:|:--------------------------------:
-Figure 3a: Car proportions from above | Figure 3b: Person proportions from above
+Figure 4a: Car proportions from above | Figure 4b: Person proportions from above
 
 Eigenvalues have drawbacks, however. They do not contain coordinate system-related information, and therefore cannot be used to determine if something is tall and thin vs long and thin. Additionally, because scans only capture part of an object, the actual ratios of the scan may be significantly different than those of the object.
 
@@ -43,7 +47,11 @@ The second feature set explored by the team came from a paper written by a Velod
 
 __Volume__, as defined by the Velodyne team, is identical to the volume used in the first feature set.  
 
-__Intensity__ is the actual return intensity of the laser light to the sensor as it reflects off of an object. This information is highly useful because it tells you something about the material of the object. The waymo dataset stands to gain significantly from this feature - signs should be very intense due to their purpose of being highly visible and reflective. Cars should be relatively intense, much more than people, who should have minimal intensity of reflection.
+__Intensity__ is the actual return intensity of the laser light to the sensor as it reflects off of an object. This information is highly useful because it tells you something about the material of the object. The waymo dataset stands to gain significantly from this feature - signs should be very intense due to their purpose of being highly visible and reflective. Cars should be relatively intense, much more than people, who should have minimal intensity of reflection. The graphs in Figure 5 reflect this hypothesis to a certain extent - signs have a much wider variance in mean intensity than vehicles, which have a much wider variance than people. However, there is still a large concentration of mean variances that could be any of the three classes, meaning that this metric needs other supporting metrics to be meaningful.
+
+[[191212_ml_mean-intensity-car-sign.png]]      | [[191212_ml_mean-intensity-people-car.png]]
+:------------------------------------:|:--------------------------------:
+Figure 5a: Compare car and sign mean intensity distributions | Figure 5b: Compare people and car mean intensity distributions
 
 __Point-level Features__ have not yet been implemented by this team on this dataset. The theory behind the specific features mentioned (pulled from prior art and named after the papers that defined them) is to capture a histogram representation of a specific metric as calculated at all points in a pointcloud. Colloquially speaking, this operation serves to capture "scatter-ness, flatt-ness, and linear-ness", as well as create a more specifically defined measurement of distribution in various locations throughout the pointcloud. This analysis certainly warrants more consideration, as comparing point density at points along the z-axis should easily distinguish street signs from people. However, this analysis is currently relegated to future art discussions.
 
