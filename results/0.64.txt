@@ -1,0 +1,2 @@
+# In terms of volume and density, people and signs look fairly similar (ground area * height)
+# Fairly ambiguous, so it mostly just guesses people

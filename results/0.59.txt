@@ -1,0 +1,2 @@
+ Classes 1 and 4 are more clustered together so they are classified correctly
+# Since classes 2 and 3 are more spread out and overlap with points from 1 and 4, they are more ambiguous and their accuracy is lower
