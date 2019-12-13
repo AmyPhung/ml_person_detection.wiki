@@ -19,39 +19,33 @@ Figure 1a: Car scanned from side | Figure 1b: Car scanned from front
 __Density__ is helpful in solving the first problem with volume, namely distinguishing between well-scanned objects and poorly scanned objects. This metric is robust enough that the team has explored using it as a filtering step, removing objects below a certain density as inclassifiable. As seen in Fig. 2a, vehicles that are further away from the scanner are much less dense and, therefore, difficult to make out. 
 
 [[191212_ml_car-scan-sparse.png]]  | [[191212_ml_car-scan-dense.png]]
-:---------------------------------:|:------------------------------ :
+:---------------------------------:|:--------------------------------:
 Figure 2a: Sparse car at distance  | Figure 2b: Dense car up close
 
 Thresholding valid objects by density could run into issues with large objects, however. Signs and pedestrians may have a high density due to their size, while cars may have a low density overall despite a high density on their surface.
 
-- Why they might help
-  - represent distribution along axis
-  - cars have a distinct x-y distribution along their axis
-[[191212_ml_feature-eigen-car.png]]
-  - people are pretty much posts
-[[191212_ml_feature-eigen-person.png]]
+__Eigenvalues__ are another feature that shows promise at categorizing objects with different aspect ratios. The previously cited paper uses the magnitudes of the eigenvectors obtained by decomposing the covariance matrix of a cluster to capture the directions and ratios of spatial variance. This approach shows promise with the waymo dataset, as the classes being differentiated have significantly different overall shapes. Car scans have different aspect ratios than pedestrian scans (Fig 3).  
 
-## Spatial Features
-- Define spatial features
-[[191212_ml_feature-car_near.png]]  [[191212_ml_car_far.png]]
-  - count
-  - volume
-  - density
-  - distance
-  - cite paper
-- Why they might help
-  - sort clusters by significance
-  - 
-## Intensity Features
-- Define intensity features
-- Why they might help
-  - cars are shiny, signs are really shiny, people aren't shiny
-  - cite paper
+[[191212_ml_car-scan-eigen.png]]      | [[191212_ml_person-scan-eigen.png]]
+:------------------------------------:|:--------------------------------:
+Figure 3a: Car proportions from above | Figure 3b: Person proportions from above
 
-## Future Work
-- Talk about other features in velodyne dataset, why they may work for signs
+Eigenvalues have drawbacks, however. They do not contain coordinate system-related information, and therefore cannot be used to determine if something is tall and thin vs long and thin. Additionally, because scans only capture part of an object, the actual ratios of the scan may be significantly different than those of the object.
 
-# Sources
+## Feature Set 2: Intensities, Volume, Point-level Features
+
+The second feature set explored by the team came from a paper written by a Velodyne research group titled "[LIDAR-based 3D Object Perception](https://velodynelidar.com/lidar/hdlpressroom/pdf/Articles/LIDAR-based%203D%20Object%20Perception.pdf)". This team defined a different set of features, and were able to train a successful SVM on their problem. Their chosen features are as follows:
+- Volume
+- Intensity maximum, mean, & variance
+- Point-level features
+  - Lalonde Features
+  - Anguelov Features
+
+__Volume__, as defined by the Velodyne team, is identical to the volume used in the first feature set.  
+
+__Intensity__ is the actual return intensity of the laser light to the sensor as it reflects off of an object. This information is highly useful because it tells you something about the material of the object. The waymo dataset stands to gain significantly from this feature - signs should be very intense due to their purpose of being highly visible and reflective. Cars should be relatively intense, much more than people, who should have minimal intensity of reflection.
+
+__Point-level Features__ have not yet been implemented by this team on this dataset. The theory behind the specific features mentioned (pulled from prior art and named after the papers that defined them) is to capture a histogram representation of a specific metric as calculated at all points in a pointcloud. Colloquially speaking, this operation serves to capture "scatter-ness, flatt-ness, and linear-ness", as well as create a more specifically defined measurement of distribution in various locations throughout the pointcloud. This analysis certainly warrants more consideration, as comparing point density at points along the z-axis should easily distinguish street signs from people. However, this analysis is currently relegated to future art discussions.
 
 ***
 # Next: [[Data Visualization]]
